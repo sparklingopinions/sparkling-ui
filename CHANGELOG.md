@@ -1,5 +1,11 @@
 # @sparklingopinions/sparkling-ui
 
+## 0.29.0
+
+### Minor Changes
+
+- b1b091a: Button has a `ghost-accent` variant: accent text on no fill, with a soft accent wash on hover. Use it for the next step beside a section's label (such as "Start reading"), where `link` would underline and `ghost` would turn grey.
+
 ## 0.28.0
 
 ### Minor Changes
