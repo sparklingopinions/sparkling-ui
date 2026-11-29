@@ -8,6 +8,7 @@ export type ButtonVariant =
   | 'secondary'
   | 'tinted'
   | 'ghost'
+  | 'ghost-accent'
   | 'contrast'
   | 'danger'
   | 'danger-outline'
@@ -51,6 +52,9 @@ const variants: Record<ButtonVariant, string> = {
     'border border-sui-accent-line bg-sui-accent-wash text-sui-accent not-data-disabled:hover:bg-sui-accent-soft [&_svg]:stroke-sui-accent',
   ghost:
     'border border-transparent bg-transparent text-sui-ink-subtle not-data-disabled:hover:bg-sui-fill-hover not-data-disabled:hover:text-sui-ink-emphasis',
+  // The next step beside a section's label, such as "Start reading": accent text, and a soft accent wash on hover.
+  'ghost-accent':
+    'border border-transparent bg-transparent text-sui-accent not-data-disabled:hover:bg-sui-accent-soft [&_svg]:stroke-sui-accent',
   contrast:
     'border border-sui-contrast bg-sui-contrast text-sui-on-contrast not-data-disabled:hover:border-sui-contrast-hover not-data-disabled:hover:bg-sui-contrast-hover',
   // No border: it's 2px narrower than the other variants.
@@ -99,7 +103,7 @@ const texts: Record<ButtonSize, string> = {
 }
 
 // Filled buttons turn neutral when off, rather than fading their colour; ghosts, with nothing to fill, fade.
-const ghosts: ButtonVariant[] = ['ghost', 'ghost-inverse', 'link', 'link-muted']
+const ghosts: ButtonVariant[] = ['ghost', 'ghost-accent', 'ghost-inverse', 'link', 'link-muted']
 const links: ButtonVariant[] = ['link', 'link-muted']
 const offClass =
   'data-disabled:border-sui-fill-line data-disabled:bg-sui-fill data-disabled:text-sui-ink-muted data-disabled:shadow-none data-disabled:[&_svg]:stroke-sui-ink-muted'

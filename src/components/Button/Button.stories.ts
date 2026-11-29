@@ -10,7 +10,19 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'tinted', 'ghost', 'contrast', 'danger', 'danger-outline', 'ghost-inverse']
+      options: [
+        'primary',
+        'secondary',
+        'tinted',
+        'ghost',
+        'ghost-accent',
+        'contrast',
+        'danger',
+        'danger-outline',
+        'ghost-inverse',
+        'link',
+        'link-muted'
+      ]
     },
     size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] },
     iconPosition: { control: 'inline-radio', options: ['start', 'end'] }
@@ -36,6 +48,8 @@ export const DangerOutline: Story = { args: { variant: 'danger-outline' } }
 export const Tinted: Story = { args: { variant: 'tinted' } }
 
 export const Ghost: Story = { args: { variant: 'ghost' } }
+
+export const GhostAccent: Story = { args: { variant: 'ghost-accent', size: 'xs' } }
 
 export const Danger: Story = { args: { variant: 'danger' } }
 
