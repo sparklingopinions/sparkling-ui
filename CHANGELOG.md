@@ -1,5 +1,11 @@
 # @sparklingopinions/sparkling-ui
 
+## 0.30.0
+
+### Minor Changes
+
+- d766088: DropdownMenu and ContextMenu items are a finger's height on touch screens: on a coarse pointer each row is at least 44px tall, with 15px text and a 20px icon. Mouse and trackpad menus don't change.
+
 ## 0.29.0
 
 ### Minor Changes
