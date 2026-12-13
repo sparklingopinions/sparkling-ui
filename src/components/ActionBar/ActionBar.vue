@@ -7,8 +7,8 @@ import Icon from '../Icon/Icon.vue'
 import type { IconColor } from '../Icon/colors'
 import Kbd from '../Kbd/Kbd.vue'
 import Tooltip from '../Tooltip/Tooltip.vue'
-import { ACTION_BAR_MENU_OFFSET } from './menu-offset'
 import CloseIcon from '../internal/CloseIcon.vue'
+import { ACTION_BAR_MENU_OFFSET } from './menu-offset'
 
 export interface ActionBarOption {
   label: string
