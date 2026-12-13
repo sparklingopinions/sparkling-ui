@@ -38,6 +38,8 @@ export interface DropdownMenuProps extends MenuConfirmLabels {
   align?: 'start' | 'end'
   /** Which side of the trigger the menu opens on: above it for a trigger at the foot of the screen. */
   side?: 'top' | 'bottom'
+  /** The gap between the trigger and the menu, in pixels: enough to clear the bar a trigger sits in (ActionBar). */
+  sideOffset?: number
 }
 
 const props = withDefaults(defineProps<DropdownMenuProps>(), {
@@ -47,7 +49,8 @@ const props = withDefaults(defineProps<DropdownMenuProps>(), {
   buttonLabel: undefined,
   tooltip: 'More actions',
   align: 'start',
-  side: 'bottom'
+  side: 'bottom',
+  sideOffset: 0
 })
 
 const emit = defineEmits<{ 'click-item': [item: DropdownMenuAction & { id?: string }]; show: []; hide: [] }>()
@@ -90,6 +93,7 @@ function onOpenChange(value: boolean) {
           :align="align"
           :class="[menuContentClass, 'min-w-[max(12rem,var(--reka-dropdown-menu-trigger-width))]']"
           :side="side"
+          :side-offset="sideOffset"
         >
           <template v-for="(item, index) in items" :key="index">
             <DropdownMenuSeparator v-if="item.type === 'separator'" :class="menuSeparatorClass" />

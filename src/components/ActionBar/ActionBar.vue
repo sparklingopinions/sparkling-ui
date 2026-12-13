@@ -7,6 +7,7 @@ import Icon from '../Icon/Icon.vue'
 import type { IconColor } from '../Icon/colors'
 import Kbd from '../Kbd/Kbd.vue'
 import Tooltip from '../Tooltip/Tooltip.vue'
+import { ACTION_BAR_MENU_OFFSET } from './menu-offset'
 import CloseIcon from '../internal/CloseIcon.vue'
 
 export interface ActionBarOption {
@@ -131,10 +132,13 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
       <span aria-live="polite" class="whitespace-nowrap tabular-nums">{{ text }}</span>
       <span aria-hidden="true" class="mx-1 h-4 w-px bg-sui-line" />
       <template v-for="(item, i) in actions" :key="item.action ?? i">
+        <!-- Above the bar and clear of it: the bar sits higher than every menu (CLAUDE.md, Layers). -->
         <DropdownMenu
           v-if="item.options"
           align="start"
           :items="menuItems(item)"
+          side="top"
+          :side-offset="ACTION_BAR_MENU_OFFSET"
           :tooltip="null"
           @click-item="pick(item, $event.action)"
         >
@@ -142,7 +146,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
             <Button :disabled="item.disabled" size="sm" variant="secondary">
               <Icon v-if="item.icon" :name="item.icon" />
               {{ item.label }}
-              <Icon color="ink-subtle" name="chevron-down" />
+              <Icon class="ml-1" color="ink-subtle" name="chevron-down" />
             </Button>
           </template>
         </DropdownMenu>
@@ -156,7 +160,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
           >
             <Icon v-if="item.icon" :name="item.icon" />
             {{ item.label }}
-            <Kbd v-if="item.shortcut" class="ml-0.5">{{ item.shortcut.toUpperCase() }}</Kbd>
+            <Kbd v-if="item.shortcut" class="ml-1.5">{{ item.shortcut.toUpperCase() }}</Kbd>
           </Button>
         </Tooltip>
       </template>
