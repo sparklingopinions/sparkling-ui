@@ -55,8 +55,6 @@ watch(model, (value) => {
   original.value = local.value
 })
 
-const rows = computed(() => (title.value ? 1 : Math.max(1, Math.ceil((local.value?.length ?? 0) / 34))))
-
 async function edit() {
   if (props.disabled) return
   editing.value = true
@@ -109,7 +107,7 @@ const field =
         :class="[
           field,
           'max-w-[16rem] text-sm leading-5',
-          disabled ? 'cursor-auto' : 'cursor-pointer hover:bg-sui-fill-hover'
+          disabled ? 'cursor-auto' : 'cursor-pointer hover:bg-sui-fill-hover aria-expanded:bg-sui-fill-hover'
         ]"
         :disabled="disabled"
         type="button"
@@ -135,31 +133,32 @@ const field =
     :class="[
       field,
       title
-        ? 'min-h-10 min-w-4 text-lg leading-7 font-semibold [&_textarea]:min-h-10 [&_textarea]:text-lg [&_textarea]:leading-7 [&_textarea]:font-semibold [&_textarea]:whitespace-nowrap [&_textarea]:placeholder:text-lg [&_textarea]:placeholder:font-semibold'
+        ? 'min-h-10 min-w-4 text-lg leading-7 font-semibold [&_textarea]:text-lg [&_textarea]:leading-7 [&_textarea]:font-semibold [&_textarea]:whitespace-nowrap [&_textarea]:placeholder:text-lg [&_textarea]:placeholder:font-semibold'
         : 'max-w-[16rem] text-sm leading-5 [&_textarea]:placeholder:text-sm [&_textarea]:placeholder:leading-5',
-      disabled ? 'cursor-auto' : 'cursor-pointer hover:bg-sui-fill-hover',
-      '[&_textarea]:bg-sui-surface [&_textarea]:placeholder:text-sui-ink-muted'
+      disabled ? 'cursor-auto' : 'cursor-pointer',
+      !disabled && !editing && 'hover:bg-sui-fill-hover',
+      '[&_textarea]:min-h-full [&_textarea]:px-[0.6875rem] [&_textarea]:py-1.25 [&_textarea]:placeholder:text-sui-ink-muted'
     ]"
-    role="button"
-    :tabindex="disabled ? -1 : 0"
+    :role="editing ? undefined : 'button'"
+    :tabindex="editing ? undefined : disabled ? -1 : 0"
     @click="edit"
     @keydown.enter="!editing && ($event.preventDefault(), edit())"
   >
     <!-- Hidden while editing: the textarea goes transparent on focus, so this would show through it -->
-    <div :class="{ invisible: editing }">
+    <div :class="{ invisible: editing, '[overflow-wrap:anywhere]': !title }">
       <span v-if="name" class="sr-only">{{ name }}: </span>
       <span v-if="!local" class="text-sui-ink-muted">{{ placeholder }}</span>
       <span v-else :class="{ 'whitespace-pre-wrap': multiline }">{{ local }}</span>
     </div>
-    <div v-if="editing" class="absolute inset-0 z-10" :class="{ '-mt-px': title }">
+    <!-- Over the value's own border and with its padding, so nothing moves as editing starts -->
+    <div v-if="editing" class="absolute -inset-px z-10">
       <Textarea
         v-model="local"
         :aria-label="name"
         :auto-resize="!title"
         class="resize-none"
-        :class="title && 'h-full px-3 py-1.5'"
         :placeholder="placeholder"
-        :rows="rows"
+        rows="1"
         @blur="save"
         @keydown.enter.stop="onEnter"
         @keydown.esc.stop="revert"
