@@ -1,5 +1,11 @@
 # @sparklingopinions/sparkling-ui
 
+## 0.31.2
+
+### Patch Changes
+
+- 4f82fe6: Board: a column's New button no longer stays painted after the pointer leaves the column, or shows half drawn. It now fades on a layer of its own and transitions only its opacity and colours.
+
 ## 0.31.1
 
 ### Patch Changes
