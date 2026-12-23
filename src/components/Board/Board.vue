@@ -174,9 +174,10 @@ const frame =
           aria-hidden="true"
           class="h-1 shrink-0 rounded-full bg-sui-accent-solid"
         />
+        <!-- Its own layer: faded in a scrolling column, Chrome could leave it painted after the hover, or half drawn. -->
         <button
           v-if="onNew && !loading && !dragged"
-          class="flex h-(--sui-control-height) w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-dashed border-sui-line-strong text-xs font-medium text-sui-ink-muted opacity-0 outline-hidden transition-all duration-150 group-hover/body:opacity-100 hover:border-sui-ink-muted hover:bg-sui-surface/60 hover:text-sui-ink-body focus-visible:opacity-100 focus-visible:sui-ring"
+          class="flex h-(--sui-control-height) w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-dashed border-sui-line-strong text-xs font-medium text-sui-ink-muted opacity-0 outline-hidden transition-[opacity,border-color,background-color,color] duration-150 will-change-[opacity] group-hover/body:opacity-100 hover:border-sui-ink-muted hover:bg-sui-surface/60 hover:text-sui-ink-body focus-visible:opacity-100 focus-visible:sui-ring"
           type="button"
           @click="onNew(column)"
         >
